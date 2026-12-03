@@ -1,6 +1,6 @@
 ---
 name: e2e-test
-description: Write or modify Playwright e2e tests in this repo
+description: Write, modify, run or debug Playwright e2e tests in this repo
 ---
 
 ## Layout
@@ -17,3 +17,12 @@ description: Write or modify Playwright e2e tests in this repo
 - Segment test steps with comments ending in a colon: `// Navigate to the home page:`, `// Check the HTTP status:`.
 - Rely on auto-waiting assertions (`toBeVisible`, `toHaveAttribute`, `toHaveCount`) instead of sleeps, and on strict mode to catch missing or duplicated elements.
 - Content assertions are deliberately brittle (exact French strings, exact counts). Update them consciously when content legitimately changes; never weaken them to make a test pass.
+
+## Running and debugging
+
+Run the selected tests (a file like `e2e/home.ts`, a title filter, or nothing for the whole suite) with `pnpm run pw:test`.
+
+On failure:
+1. Read the failure output and the saved trace under `test-results/` (traces are always on) to find the root cause.
+2. Fix the product code, not the test, unless the test itself is wrong.
+3. Never weaken or delete an assertion to make a test pass; brittle content assertions are deliberate.
