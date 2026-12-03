@@ -1,10 +1,11 @@
 ---
-description: Draft and publish a GitHub release following repo conventions
+name: release
+description: Draft and publish a GitHub release following repo conventions. MUST be loaded when the user asks to prepare or publish a release.
 ---
 
 Draft a new GitHub release for this repository, then wait for my validation before publishing:
 
-1. Summarize the injected commit list. A merge commit only references its PR, the real changes sit in the branch commits listed above it, so inspect them with `git show <sha>` when a change is unclear. If the list is empty, tell me there is nothing to release and stop.
+1. Run the commands of the Context section below, then summarize the commit list. A merge commit only references its PR, the real changes sit in the branch commits listed above it, so inspect them with `git show <sha>` when a change is unclear. If the list is empty, tell me there is nothing to release and stop.
 2. Draft the release notes following the syntax rules below, and propose a version number.
 3. Ask me to validate or adjust the draft, and wait for my answer.
 4. On validation, make sure local `main` matches `origin/main` and the tree is clean, write the body to a temporary file outside the repository, publish with `gh release create <tag> --repo Bluzzi/portfolio --title "V<version>" --notes-file <file>`, then verify the release appears as Latest with `gh release list --repo Bluzzi/portfolio --limit 3`.
@@ -20,10 +21,16 @@ Draft a new GitHub release for this repository, then wait for my validation befo
 
 ## Context
 
-The 3 latest releases, as a structure and syntax reference:
+Before drafting, run these two commands and read their output:
 
-!`gh api repos/Bluzzi/portfolio/releases -q '.[0:3][] | "## " + (.name // "untitled") + " (tag " + .tag_name + ")\n\n" + (.body // "empty body") + "\n"'`
+- The 3 latest releases, as a structure and syntax reference:
 
-The commits since the latest tag:
+  ```sh
+  gh api repos/Bluzzi/portfolio/releases -q '.[0:3][] | "## " + (.name // "untitled") + " (tag " + .tag_name + ")\n\n" + (.body // "empty body") + "\n"'
+  ```
 
-!`git fetch origin --tags && git log --oneline "$(git describe --tags --abbrev=0)..HEAD"`
+- The commits since the latest tag:
+
+  ```sh
+  git fetch origin --tags && git log --oneline "$(git describe --tags --abbrev=0)..HEAD"
+  ```

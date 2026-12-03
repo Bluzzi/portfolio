@@ -1,12 +1,9 @@
 ---
-description: Check, update and repair dependencies
+name: update
+description: Check, update and repair dependencies. MUST be loaded before updating dependencies (outdated report, `pnpm up`).
 ---
 
-The outdated dependency report is injected below:
-
-!`pnpm outdated`
-
-1. Present the report in the chat, grouped as patch / minor / major, with current → target versions.
+1. Run `pnpm outdated` to build the report (it exits with code 1 when dependencies are outdated, which is expected), then present it in the chat, grouped as patch / minor / major, with current → target versions.
 2. Ask me which packages to update, and wait for my answer.
 3. Update only the approved packages with `pnpm up <package>@latest` (one command per package, so a failure is attributable).
 4. Run `pnpm run lint:fix`, `pnpm run ts:check` and `pnpm run pw:test`, and fix every error caused by the updates.
